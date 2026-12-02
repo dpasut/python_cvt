@@ -16,7 +16,7 @@ num_replicates = 1
 max_iterations = 100
 tolerance = 0.0001
 verbose = 0
-algorithm = "full"
+algorithm = "lloyd"
 
 parser = argparse.ArgumentParser()
 parser.add_argument(
@@ -29,7 +29,7 @@ parser.add_argument(
     "-a",
     "--algorithm",
     type=str,
-    help="algorithm choice [full, elkan] (default: " + algorithm + ")",
+    help="algorithm choice [lloyd, elkan] (default: " + algorithm + ")",
 )
 parser.add_argument(
     "-d",
@@ -76,10 +76,12 @@ parser.add_argument(
 args = parser.parse_args()
 
 # Change the parameters based on the arguments
-if args.random_seed:
+if args.random_seed is not None:
     random_seed = int(args.random_seed)
 if args.algorithm:
     algorithm = str(args.algorithm)
+    if algorithm == "full":  # scikit-learn renamed "full" to "lloyd" in 1.1
+        algorithm = "lloyd"
 if args.dimensionality:
     dimensionality = int(args.dimensionality)
 if args.centroids:
